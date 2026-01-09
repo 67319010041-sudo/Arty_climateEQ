@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saphap Akat - เช็คสภาพอากาศในประเทศไทย</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Axios -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- Data URL for Lucide to prevent CORS issues if opened locally without server? No, script tag is fine. -->
+    
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="selection:bg-blue-300 selection:text-blue-900">
+    
+    <main class="flex min-h-screen w-full flex-col items-center p-6 md:p-24 relative overflow-hidden">
+        <!-- Background Decor -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+          <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-400/30 rounded-full blur-[100px]"></div>
+          <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-400/30 rounded-full blur-[100px]"></div>
+        </div>
+  
+        <div class="z-10 w-full max-w-5xl flex flex-col items-center">
+          <header class="mb-12 text-center text-white">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 drop-shadow-md flex items-center justify-center gap-3">
+              <i data-lucide="cloud-sun" width="48" height="48"></i>
+              Saphap Akat
+            </h1>
+            <p class="text-xl md:text-2xl opacity-90 font-light">เช็คสภาพอากาศในประเทศไทย แบบ Real-time</p>
+          </header>
+  
+          <!-- Search Bar -->
+          <form id="search-form" class="w-full max-w-lg relative group mb-8">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/50 group-focus-within:text-white transition-colors duration-300">
+                <i data-lucide="search" width="22" height="22"></i>
+            </div>
+            <input
+                id="search-input"
+                type="text"
+                placeholder="ค้นหาชื่อจังหวัด (เช่น Bangkok, Chiang Mai)..."
+                class="w-full md:text-lg pl-12 pr-12 py-4 bg-white/10 backdrop-blur-xl border border-white/20 rounded-full text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/30 focus:bg-white/20 transition-all duration-300 shadow-lg hover:shadow-xl hover:bg-white/15 disabled:opacity-50"
+            />
+            <div class="absolute inset-y-0 right-2 flex items-center">
+                <button
+                    id="search-button"
+                    type="submit"
+                    disabled
+                    class="p-2 bg-white/10 hover:bg-white/30 rounded-full text-white transition-all opacity-0 scale-90 disabled:opacity-0 disabled:scale-90"
+                >
+                    <span class="sr-only">Search</span>
+                    <span class="text-xs font-medium px-2">ค้นหา</span>
+                </button>
+            </div>
+          </form>
+  
+          <!-- Loading State -->
+          <div id="loading-section" class="mt-12 flex flex-col items-center text-white animate-pulse hidden">
+            <i data-lucide="loader-2" class="animate-spin mb-4" width="48" height="48"></i>
+            <p class="text-lg">กำลังโหลดข้อมูลสภาพอากาศ...</p>
+          </div>
+  
+          <!-- Error State -->
+          <div id="error-section" class="mt-8 p-6 bg-red-500/20 backdrop-blur-md border border-red-500/50 rounded-xl text-white text-center animate-fade-in max-w-md hidden">
+            <p class="font-semibold text-lg">ขออภัย</p>
+            <p id="error-message"></p>
+          </div>
+  
+          <!-- Empty State -->
+          <div id="empty-state" class="mt-12 text-center text-white/70">
+            <p class="text-lg">กรุณากรอกชื่อจังหวัดเพื่อเริ่มต้นใช้งาน</p>
+          </div>
+  
+          <!-- Weather Data Container -->
+          <div id="weather-container" class="w-full flex flex-col items-center animate-fade-in hidden">
+            <br />
+            <!-- Current Weather and Forecast will be injected here -->
+          </div>
+        </div>
+  
+        <footer class="absolute bottom-4 text-white/50 text-sm text-center">
+          Weather Data provided by OpenWeatherMap
+          <br />
+          Made with <span class="text-red-500">❤️</span> by Aiitpong Pornpattanasub
+        </footer>
+    </main>
+
+    <!-- App Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
